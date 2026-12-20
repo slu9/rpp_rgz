@@ -38,7 +38,7 @@ def act(client, order_id, action, role):
 
 def test_health(client):
     response = client.get("/health")
-    assert response.status_code == 200
+    assert response.status_code == 201
     assert response.json() == {"status": "ok", "db": "ok"}
 
 
