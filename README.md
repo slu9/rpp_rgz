@@ -1,6 +1,6 @@
 # Грузоперевозки: заказы на перевозку
 
-![pipeline](https://github.com/slu9/rpp-rgz/actions/workflows/pipeline.yml/badge.svg)
+![pipeline](https://github.com/slu9/rpp_rgz/actions/workflows/pipeline.yml/badge.svg)
 
 РГЗ по дисциплине «Разработка программных приложений», вариант 19.
 Приложение FastAPI ведёт заказ на перевозку по модели состояний из docs/transitions.xlsx.
