@@ -8,8 +8,8 @@ from pydantic import BaseModel, ConfigDict, Field
 class OrderCreate(BaseModel):
     customer_name: str = Field(min_length=1, max_length=200)
     cargo_description: str = Field(min_length=1, max_length=500)
-    weight_kg: Decimal = Field(gt=0)
-    max_price: Decimal = Field(gt=0)
+    weight_kg: Decimal = Field(gt=0, max_digits=10, decimal_places=2)
+    max_price: Decimal = Field(gt=0, max_digits=12, decimal_places=2)
     pickup_address: str = Field(min_length=1, max_length=300)
     delivery_address: str = Field(min_length=1, max_length=300)
     pickup_date: date
@@ -22,13 +22,13 @@ class ActionRequest(BaseModel):
 
     comment: str | None = None
     cargo_description: str | None = Field(default=None, min_length=1, max_length=500)
-    weight_kg: Decimal | None = Field(default=None, gt=0)
-    max_price: Decimal | None = Field(default=None, gt=0)
+    weight_kg: Decimal | None = Field(default=None, gt=0, max_digits=10, decimal_places=2)
+    max_price: Decimal | None = Field(default=None, gt=0, max_digits=12, decimal_places=2)
     pickup_address: str | None = Field(default=None, min_length=1, max_length=300)
     delivery_address: str | None = Field(default=None, min_length=1, max_length=300)
     pickup_date: date | None = None
     carrier_name: str | None = Field(default=None, min_length=1, max_length=200)
-    price: Decimal | None = Field(default=None, gt=0)
+    price: Decimal | None = Field(default=None, gt=0, max_digits=12, decimal_places=2)
 
 
 class OrderOut(BaseModel):

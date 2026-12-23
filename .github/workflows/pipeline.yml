@@ -66,7 +66,9 @@ jobs:
             if curl -sf http://localhost:8000/health; then break; fi
             sleep 2
           done
-          curl -sf http://localhost:8000/health
+          CODE=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8000/health)
+          echo "health: $CODE"
+          test "$CODE" = "200"
 
           ID=$(curl -sf -X POST http://localhost:8000/api/v1/transport-orders \
             -H "Content-Type: application/json" -H "X-Role: customer" -H "X-Actor: smoke" \
