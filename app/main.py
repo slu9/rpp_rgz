@@ -30,7 +30,7 @@ PREFIX = "/api/v1/transport-orders"
 
 SessionDep = Annotated[Session, Depends(get_session)]
 RoleHeader = Annotated[str, Header(alias="X-Role")]
-ActorHeader = Annotated[str, Header(alias="X-Actor")]
+ActorHeader = Annotated[str, Header(alias="X-Actor", min_length=1, max_length=200)]
 
 
 def error_response(status_code: int, error: str, detail: str) -> JSONResponse:
